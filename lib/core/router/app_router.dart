@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cleanarchitecturetemplate/core/router/route_names.dart';
-import 'package:cleanarchitecturetemplate/features/profile/presentation/pages/profile_page.dart';
+import 'package:cleanarchitecturetemplate/features/auth/presentation/screens/login_screen.dart';
+import 'package:cleanarchitecturetemplate/features/profile/presentation/screens/profile_screen.dart';
 
 class AppRouter {
   static final GoRouter appRouter = GoRouter(
-    initialLocation: RouteNames.profile,
+    initialLocation: RouteNames.login,
     debugLogDiagnostics: true,
     routes: [
       GoRoute(
@@ -17,6 +18,11 @@ class AppRouter {
         path: RouteNames.onboarding,
         name: 'onboarding',
         builder: (context, state) => const _RoutePlaceholder(title: 'Onboarding'),
+      ),
+      GoRoute(
+        path: RouteNames.login,
+        name: 'login',
+        builder: (context, state) => const LoginPage(),
       ),
       // Profile route added to the router
       GoRoute(

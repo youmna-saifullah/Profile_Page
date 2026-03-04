@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:cleanarchitecturetemplate/core/services/logger/logger_service.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/entities/profile_entity.dart';
-import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/get_profile_usecase.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/logout_usecase.dart';
+import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/get_profile_usecase.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/delete_account_usecase.dart';
 
-//ccount` to log success/errors.
+//count` to log success/errors.
 class ProfileProvider extends ChangeNotifier {
   ProfileProvider({
     required GetProfileUseCase getProfileUseCase,

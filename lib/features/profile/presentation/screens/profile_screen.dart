@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 import 'package:cleanarchitecturetemplate/core/enums/app_enums.dart';
 import 'package:cleanarchitecturetemplate/core/theme/app_colors.dart';
+import 'package:cleanarchitecturetemplate/core/router/route_names.dart';
+import 'package:cleanarchitecturetemplate/features/profile/profile_di.dart';
 import 'package:cleanarchitecturetemplate/core/constants/app_constants.dart';
+import 'package:cleanarchitecturetemplate/core/extensions/widget_extensions.dart';
 import 'package:cleanarchitecturetemplate/core/widgets/loaders/custom_loader.dart';
 import 'package:cleanarchitecturetemplate/core/widgets/dialogs/custom_dialog.dart';
-import 'package:cleanarchitecturetemplate/core/widgets/snackbars/custom_snackbars.dart';
 import 'package:cleanarchitecturetemplate/core/extensions/context_extensions.dart';
-import 'package:cleanarchitecturetemplate/core/extensions/widget_extensions.dart';
 import 'package:cleanarchitecturetemplate/core/extensions/responsive_extension.dart';
-import 'package:cleanarchitecturetemplate/features/profile/profile_di.dart';
-import 'package:cleanarchitecturetemplate/features/profile/presentation/providers/profile_provider.dart';
+import 'package:cleanarchitecturetemplate/core/widgets/snackbars/custom_snackbars.dart';
 import 'package:cleanarchitecturetemplate/features/profile/presentation/widgets/profile_header.dart';
+import 'package:cleanarchitecturetemplate/features/profile/presentation/providers/profile_provider.dart';
 import 'package:cleanarchitecturetemplate/features/profile/presentation/widgets/profile_action_tile.dart';
 import 'package:cleanarchitecturetemplate/features/profile/presentation/widgets/profile_confirmation_dialog_content.dart';
 
@@ -50,7 +52,6 @@ class _ProfilePageView extends StatelessWidget {
                 //sized box of height 16.
                 16.ht,
                 ProfileHeader(
-                  imageUrl: profile.imageUrl,
                   name: profile.name,
                   email: profile.email,
                 ).paddingSymmetric(horizontal: AppConstants.hPadding),
@@ -121,6 +122,7 @@ class _ProfilePageView extends StatelessWidget {
               message: 'Logged out successfully.',
               type: SnackbarType.success,
             );
+            context.go(RouteNames.login);
           }
         },
         onNoPressed: () => Navigator.of(context).pop(),
@@ -147,6 +149,7 @@ class _ProfilePageView extends StatelessWidget {
               message: 'Account deleted request completed.',
               type: SnackbarType.warning,
             );
+            context.go(RouteNames.login);
           }
         },
         onNoPressed: () => Navigator.of(context).pop(),

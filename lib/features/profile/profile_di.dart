@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:cleanarchitecturetemplate/core/services/local%20storage/local_storage_service.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/repositories/profile_repository.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/get_profile_usecase.dart';
 import 'package:cleanarchitecturetemplate/features/profile/domain/usecases/logout_usecase.dart';
@@ -18,7 +19,7 @@ class ProfileDi {
     if (_isInitialized) return;
 
     _di.registerLazySingleton<ProfileLocalDataSource>(
-      ProfileLocalDataSource.new,
+      () => ProfileLocalDataSource(_di<LocalStorageService>()),
     );
 
     _di.registerLazySingleton<ProfileRepository>(
