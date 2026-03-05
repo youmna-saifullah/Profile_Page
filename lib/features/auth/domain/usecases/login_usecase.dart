@@ -6,23 +6,7 @@ class LoginUseCase {
 
   final AuthRepository _repository;
 
-  Future<AuthUserEntity> call(LoginParams params) {
-    return _repository.login(
-      name: params.name,
-      email: params.email,
-      password: params.password,
-    );
+  Future<AuthUserEntity> call(AuthUserEntity user) {
+    return _repository.login(user: user);
   }
-}
-
-class LoginParams {
-  const LoginParams({
-    required this.name,
-    required this.email,
-    required this.password,
-  });
-
-  final String name;
-  final String email;
-  final String password;
 }

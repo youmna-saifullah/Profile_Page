@@ -1,8 +1,8 @@
-# Flutter Clean Architecture Template
+# Profile Hub
 
-A **production-ready Flutter project template** designed with Clean Architecture principles. It implements SOLID principles, MVVM concepts, and feature-based structure using **Provider** for state management and **GetIt** for dependency injection.
+A **production-ready Flutter app** built with Clean Architecture principles. It follows SOLID, uses a feature-based structure, and integrates **Provider** for state management with **GetIt** for dependency injection.
 
-This template is fully modular, scalable, and includes pre-built services, widgets, and configurations that accelerate development while maintaining clean code practices.
+Profile Hub is modular and scalable, with reusable services, widgets, and configuration to support professional app development.
 
 ---
 

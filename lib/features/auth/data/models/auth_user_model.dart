@@ -4,12 +4,14 @@ class AuthUserModel extends AuthUserEntity {
   const AuthUserModel({
     required super.name,
     required super.email,
+    required super.password,
   });
 
   factory AuthUserModel.fromJson(Map<String, dynamic> json) {
     return AuthUserModel(
       name: json['name'] as String? ?? '',
       email: json['email'] as String? ?? '',
+      password: json['password'] as String? ?? '',
     );
   }
 
@@ -17,6 +19,7 @@ class AuthUserModel extends AuthUserEntity {
     return {
       'name': name,
       'email': email,
+      'password': password,
     };
   }
 }

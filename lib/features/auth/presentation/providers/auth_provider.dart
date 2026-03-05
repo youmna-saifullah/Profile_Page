@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cleanarchitecturetemplate/core/services/logger/logger_service.dart';
+import 'package:cleanarchitecturetemplate/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:cleanarchitecturetemplate/features/auth/domain/usecases/login_usecase.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -34,7 +35,7 @@ class AuthProvider extends ChangeNotifier {
 
     try {
       await _loginUseCase(
-        LoginParams(
+        AuthUserEntity(
           name: nameController.text.trim(),
           email: emailController.text.trim(),
           password: passwordController.text,

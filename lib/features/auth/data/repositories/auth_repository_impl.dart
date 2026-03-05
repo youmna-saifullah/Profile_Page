@@ -9,16 +9,8 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthLocalDataSource _localDataSource;
 
   @override
-  Future<AuthUserEntity> login({
-    required String name,
-    required String email,
-    required String password,
-  }) {
-    return _localDataSource.login(
-      name: name,
-      email: email,
-      password: password,
-    );
+  Future<AuthUserEntity> login({required AuthUserEntity user}) {
+    return _localDataSource.login(user: user);
   }
 
   @override

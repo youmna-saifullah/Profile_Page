@@ -15,7 +15,7 @@ class AppName extends StatelessWidget {
       child: Consumer<ThemeProvider>(
         builder: (_, themeProvider, _) {
           return MaterialApp.router(
-            title: 'App Name',
+            title: 'Profile Hub',
             debugShowCheckedModeBanner: false,
             // Themes
             theme: AppTheme.light,

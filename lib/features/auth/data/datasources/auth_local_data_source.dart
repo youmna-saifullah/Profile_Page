@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:cleanarchitecturetemplate/core/constants/storage_keys.dart';
 import 'package:cleanarchitecturetemplate/features/auth/data/models/auth_user_model.dart';
 import 'package:cleanarchitecturetemplate/core/services/local%20storage/local_storage_service.dart';
+import 'package:cleanarchitecturetemplate/features/auth/domain/entities/auth_user_entity.dart';
 
 class AuthLocalDataSource {
   const AuthLocalDataSource(this._localStorageService);
@@ -10,17 +11,17 @@ class AuthLocalDataSource {
   //LocalStorageService is a dependency used to save/read/delete secure local data.
   final LocalStorageService _localStorageService;
 
-  Future<AuthUserModel> login({
-    required String name,
-    required String email,
-    required String password,
-  }) async {
+  Future<AuthUserModel> login({required AuthUserEntity user}) async {
     await Future<void>.delayed(const Duration(milliseconds: 250));
     //It logs the action, then writes key/value into FlutterSecureStorage using the LocalStorageService, and finally returns an AuthUserModel instance with the provided name and email.
-    await _localStorageService.setValue(StorageKeys.userName, name.trim());
-    await _localStorageService.setValue(StorageKeys.userEmail, email.trim());
+    await _localStorageService.setValue(StorageKeys.userName, user.name.trim());
+    await _localStorageService.setValue(StorageKeys.userEmail, user.email.trim());
 
-    return AuthUserModel(name: name.trim(), email: email.trim());
+    return AuthUserModel(
+      name: user.name.trim(),
+      email: user.email.trim(),
+      password: user.password,
+    );
   }
 
   Future<AuthUserModel?> getSavedUser() async {
@@ -31,7 +32,7 @@ class AuthLocalDataSource {
       return null;
     }
 
-    return AuthUserModel(name: name, email: email);
+    return AuthUserModel(name: name, email: email, password: '');
   }
 
   Future<void> logout() async {
